@@ -32,12 +32,20 @@ skills/
       versioning.md
 ```
 
-## Install (this machine)
+## Install
 
-Each skill folder is linked into `~/.claude/skills` with a directory junction, so edits in this repo apply immediately (restart Claude Code to pick up new skills):
+Link each skill folder into `~/.claude/skills`, so edits in this repo apply immediately (restart Claude Code to pick up new skills). Replace `<path-to-repo>` with where you cloned this repository.
+
+Windows (PowerShell, directory junction):
 
 ```powershell
-New-Item -ItemType Junction -Path "$env:USERPROFILE\.claude\skills\dev-workflow" -Target "C:\Semoga Sukses\primestrider-skills\skills\dev-workflow"
+New-Item -ItemType Junction -Path "$env:USERPROFILE\.claude\skills\dev-workflow" -Target "<path-to-repo>\skills\dev-workflow"
+```
+
+macOS / Linux (symlink):
+
+```bash
+ln -s "<path-to-repo>/skills/dev-workflow" ~/.claude/skills/dev-workflow
 ```
 
 To make the skill apply to every coding session, `~/.claude/CLAUDE.md` contains a pointer to `dev-workflow`.
