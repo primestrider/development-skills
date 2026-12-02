@@ -19,9 +19,30 @@ Detect the stack and its real commands from the repo instead of assuming them: m
 
 If the request is ambiguous in a way that changes the result, ask one focused question. If there is a sensible default, take it and say so.
 
-### 2. Plan briefly
+### 2. Impact preview, then wait
 
-For anything beyond a one-line fix, state in a few lines what will change and where. For a feature, also state its acceptance criteria (Given/When/Then when it helps) and what is out of scope, so step 4 has something concrete to verify. Keep scope to what was asked. Note unrelated problems you spot rather than fixing them silently.
+For a new feature or a change to an existing feature, do not edit anything yet. First trace what the change touches: the files you would edit, their importers and callers (search for the symbols, routes, and types you would change), tests, migrations, config, API contracts and their consumers, and docs. Use `caveman:cavecrew-investigator` when the search spans many files.
+
+Then show the impact and stop until the user approves:
+
+```
+**Impact: <feature in one line>**
+
+| File | Change |
+| --- | --- |
+| path/to/file.ts | edit: what changes in it |
+| path/to/new.ts | new: what it holds |
+| path/to/old.ts | delete: why |
+
+Indirectly affected: <callers, consumers, tests, data> (or "none found")
+Acceptance criteria: <Given/When/Then, short>
+Out of scope: <what this will not touch>
+Risks / needs decision: <items from "Stop and ask before", or "none">
+```
+
+Wait for approval, then implement only what was approved; if the work turns out to need a file not in the list, say so before touching it.
+
+Skip the preview and go straight to step 3 when the user says to proceed without it ("langsung", "just do it", "go ahead"), for trivial edits (typo, one-line fix, rename inside one file), or when a plan was already approved in this conversation. Note unrelated problems you spot rather than fixing them silently.
 
 ### Stop and ask before
 
