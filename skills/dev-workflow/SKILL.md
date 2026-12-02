@@ -28,7 +28,8 @@ For anything beyond a one-line fix, state in a few lines what will change and wh
 Follow `references/code-standards.md`. The short version:
 
 - Match the surrounding style over personal preference.
-- Small, focused functions and components; clear names; no dead code.
+- Deep modules with simple interfaces; clear names; no dead code.
+- A doc comment (JSDoc/TSDoc, docstring, `///`, ...) on every function, class, type, and component you write or change.
 - Handle errors explicitly at boundaries (I/O, network, user input).
 - Do not leave `TODO`s, commented-out code, or debug logging behind unless asked.
 
@@ -44,10 +45,10 @@ Report results honestly. If something fails, show the decisive error line and ei
 
 Summarise what changed and why, which checks ran and their result, and anything left open (skipped steps, follow-ups, risks). Keep it short.
 
-For commits, branches, and PRs, follow `references/git.md`. Commit or push only when the user asks.
+For commits, branches, PRs, versioning, and releases, follow `references/git.md`. When the change affects users, record it as `references/git.md` describes (changelog entry, changeset, or the implied version bump in the hand-off). Commit, push, or release only when the user asks.
 
 ## Reference files
 
-- `references/code-standards.md` — naming, structure, functions, typing, errors, comments, tests. Read when writing or reviewing code.
-- `references/security-quality.md` — secrets, input validation, injection, dependencies, and the code smells static analysers (SonarQube, ESLint) flag. Read when the change touches any of those areas, and before handing off a non-trivial change.
-- `references/git.md` — branch names, Conventional Commits, PR descriptions, and what never to do without asking. Read before any git write operation.
+- `references/code-standards.md` — naming, module design, structure, data, types, errors, concurrency, logging, doc comments, tests. Read when writing or reviewing code.
+- `references/security-quality.md` — secrets, the OWASP Top 10:2025 (access control, misconfiguration, supply chain, crypto, injection, design, auth, integrity, logging, error handling), OWASP API/Mobile/LLM lists, and the code smells static analysers (SonarQube, ESLint) flag. Read when the change touches any of those areas, and before handing off a non-trivial change.
+- `references/git.md` — branch names, Conventional Commits, SemVer and changelog, releases and tags, mobile build numbers, PR descriptions, and what never to do without asking. Read before any git write operation and when a change affects users.
