@@ -6,7 +6,7 @@ How to ship changes safely: deployment strategies (rolling, blue-green, canary),
 
 - **Deploy is not release.** Ship code dark behind a flag, then release by turning the flag on. Rolling back a feature becomes a flag flip, not a redeploy.
 - **Every deploy is reversible in minutes**, with the rollback written down before the deploy starts.
-- **Old and new versions run side by side** during every strategy below. Database schema, API contracts, event and message formats, cache entries, and stored sessions must work with both versions at once (expand/contract in `backend.md`).
+- **Old and new versions run side by side** during every strategy below. Database schema, API contracts, event and message formats, cache entries, and stored sessions must work with both versions at once (expand/contract in `backend-database.md`).
 - **Build once, promote everywhere.** One immutable artifact (image or bundle tagged with the commit SHA) moves from staging to production; environments differ only in config.
 
 ## Deployment strategies

@@ -17,8 +17,11 @@ skills/
     references/
       code-standards.md
       security-quality.md
+      security-injection.md
       backend.md
+      backend-database.md
       frontend.md
+      frontend-performance.md
       frontend-react.md
       frontend-vue.md
       mobile.md

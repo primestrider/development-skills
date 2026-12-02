@@ -20,7 +20,7 @@ Attack the change as if trying to make it fail. For every changed function, endp
 - **Assumptions**: unvalidated type or format, timezone and DST, locale, rounding of money and percentages?
 - **Resources**: connections, file handles, listeners, timers, subscriptions released on every path? Unbounded growth?
 - **State**: stale cache, stale UI after an error, navigation while loading, optimistic update not rolled back?
-- **Security**: run the `security-quality.md` hand-off checklist, including the injection sink table.
+- **Security**: run the `security-quality.md` hand-off checklist, and the sink table in `security-injection.md` when the diff has sinks.
 
 Prove each suspicion: write the concrete scenario, and where cheap, a failing test or reproduction command. Drop suspicions you cannot turn into a scenario.
 

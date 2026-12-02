@@ -72,8 +72,11 @@ Read a reference only when its trigger applies, and in a large file read the sec
 | --- | --- |
 | `references/code-standards.md` | any code you write or review |
 | `references/security-quality.md` | input, auth, secrets, queries, files, dependencies; and before handing off a non-trivial change |
-| `references/backend.md` | API endpoints, database schema or queries, migrations, jobs, caching, server runtime |
+| `references/security-injection.md` | building queries, running shell commands, rendering HTML, parsing files or XML, or any injection sink in the diff |
+| `references/backend.md` | API endpoints, jobs, caching, outbound calls, server runtime |
+| `references/backend-database.md` | database schema, migrations, queries, indexes, transactions |
 | `references/frontend.md` | web UI: components, pages, styles, client state, data fetching, forms. Plus `frontend-react.md` or `frontend-vue.md`, whichever matches the project |
+| `references/frontend-performance.md` | new dependencies, images, fonts, or third-party scripts; long lists; a slow screen |
 | `references/mobile.md` | mobile app code (React Native/Expo, Flutter, native) |
 | `references/devops.md` | Dockerfiles, CI pipelines, environment config, infrastructure as code, monitoring setup |
 | `references/deployment.md` | how code ships: deploy strategy, rollback, feature flags, A/B tests, mobile rollouts |
