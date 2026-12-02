@@ -17,7 +17,16 @@ skills/
     references/
       code-standards.md
       security-quality.md
+      backend.md
+      frontend.md
+      frontend-react.md
+      frontend-vue.md
+      mobile.md
+      devops.md
+      deployment.md
+      review.md
       git.md
+      versioning.md
 ```
 
 ## Install (this machine)

@@ -9,6 +9,8 @@ The rules are grouped by the [OWASP Top 10:2025](https://owasp.org/Top10/2025/).
 - Read credentials, tokens, API keys, passwords, and private URLs from environment variables or a secret store; keep them out of code, tests, and docs.
 - Keep `.env`, credential files, private keys, and local settings files out of git: check `.gitignore` covers them and provide a `.env.example` with placeholder values.
 - Keep secrets out of logs, error messages, and terminal output. If you see a secret in a file, tell the user it is there without repeating it.
+- Learn which variables exist from `.env.example` or the config schema; leave real `.env` files unread.
+- Before hand-off, check the diff for committed secrets: key and token patterns (`git grep -nE "(api[_-]?key|secret|token|password)\s*[:=]"`), private key headers, and `.env` files staged by accident.
 - Client-side code (browser, mobile bundle) is public. Anything shipped there is not secret, whatever the variable is called.
 
 ## OWASP Top 10:2025
@@ -39,7 +41,7 @@ The rules are grouped by the [OWASP Top 10:2025](https://owasp.org/Top10/2025/).
 - Choose packages that are actively maintained, widely used, and licence-compatible with the project.
 - Use the project's package manager; keep the lockfile committed and in sync, and install from it in CI (`npm ci`, `pip install --require-hashes`, `--frozen-lockfile`).
 - Pin CI actions and container base images to a version or digest, not a moving tag like `latest` or `main`.
-- When an audit tool (`npm audit`, `pip-audit`, `osv-scanner`, Dependabot) reports issues on packages you touched, mention them.
+- Run the ecosystem's audit when dependencies change and the tool is available (`npm audit` / `pnpm audit`, `pip-audit`, `composer audit`, `govulncheck`, `cargo audit`, `bundle audit`, `osv-scanner`), and mention findings on packages you touched. If no tool is installed, say so rather than installing one unasked.
 
 ### A04 Cryptographic Failures
 
@@ -119,7 +121,7 @@ Run the project's SAST tools (Semgrep, SonarQube, CodeQL, Bandit, `eslint-plugin
 
 ### A06 Insecure Design
 
-- For features touching money, auth, or personal data, name the abuse cases before coding: what an attacker would try, and what stops it.
+- For features touching money, auth, or personal data, sketch a threat model before coding: the assets, who might attack them, the trust boundaries and entry points the feature adds, and what stops each abuse case.
 - Rate-limit and add anti-automation to sensitive flows: login, signup, password reset, OTP, checkout, invites.
 - Enforce business rules on the server (prices, quantities, limits, state transitions); treat every value from the client as a suggestion.
 - Bound resource use: request body size, file upload size and type (checked by content, not extension), pagination limits, query depth, timeouts.

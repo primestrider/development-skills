@@ -75,6 +75,7 @@ A module is anything with an interface: a function, class, file, or package.
 - Structured logs (key-value or JSON) with a level and a correlation/request id.
 - Log what operators need: decisions, failures, calls to external systems, with enough context to debug.
 - Use the project's tracing and metrics setup (e.g. OpenTelemetry) when one exists.
+- Report unexpected errors to the project's error tracker (Sentry or similar) when its SDK is installed, with release and environment set.
 - Secrets and personal data stay out of logs (see `security-quality.md`).
 
 ## Simplicity
