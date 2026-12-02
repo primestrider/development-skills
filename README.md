@@ -1,19 +1,16 @@
 # primestrider-skills
 
-Personal Claude Code skills for day-to-day software development, packaged as a Claude Code plugin marketplace.
+Personal Claude Code skills for day-to-day software development.
 
 ## Skills
 
-| Skill | Invoke as | Purpose |
-| --- | --- | --- |
-| `dev-workflow` | `primestrider:dev-workflow` | Workflow (understand → plan → implement → verify → hand off), code standards, git conventions, security/quality checks. Stack-agnostic. |
+| Skill | Purpose |
+| --- | --- |
+| `dev-workflow` | Workflow (understand → plan → implement → verify → hand off), code standards, git conventions, security/quality checks. Stack-agnostic. |
 
 ## Layout
 
 ```
-.claude-plugin/
-  marketplace.json   # marketplace "primestrider-skills"
-  plugin.json        # plugin "primestrider"
 skills/
   dev-workflow/
     SKILL.md
@@ -25,25 +22,15 @@ skills/
 
 ## Install (this machine)
 
-Inside Claude Code:
+Each skill folder is linked into `~/.claude/skills` with a directory junction, so edits in this repo apply immediately (restart Claude Code to pick up new skills):
 
+```powershell
+New-Item -ItemType Junction -Path "$env:USERPROFILE\.claude\skills\dev-workflow" -Target "C:\Semoga Sukses\primestrider-skills\skills\dev-workflow"
 ```
-/plugin marketplace add "C:\Semoga Sukses\primestrider-skills"
-/plugin install primestrider@primestrider-skills
-```
 
-Restart Claude Code after installing.
-
-To make the skill apply to every coding session, `~/.claude/CLAUDE.md` contains a pointer to `primestrider:dev-workflow`.
-
-## Updating
-
-Edit files here, bump `version` in `.claude-plugin/plugin.json`, then in Claude Code:
-
-```
-/plugin marketplace update primestrider-skills
-```
+To make the skill apply to every coding session, `~/.claude/CLAUDE.md` contains a pointer to `dev-workflow`.
 
 ## Adding a skill
 
-Create `skills/<skill-name>/SKILL.md` with `name` and `description` frontmatter. It is picked up automatically as `primestrider:<skill-name>`.
+1. Create `skills/<skill-name>/SKILL.md` with `name` and `description` frontmatter.
+2. Link it into `~/.claude/skills/<skill-name>` with the command above.
