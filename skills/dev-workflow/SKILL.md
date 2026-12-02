@@ -44,7 +44,7 @@ Follow `references/code-standards.md`. The short version:
 
 - Match the surrounding style over personal preference.
 - Deep modules with simple interfaces; clear names; no dead code.
-- A doc comment (JSDoc/TSDoc, docstring, `///`, ...) on every function, class, type, and component you write or change.
+- A doc comment (JSDoc/TSDoc, docstring, `///`, ...) on every function, class, type, and component you write or change, unless the project's lint config or documented convention says otherwise.
 - Handle errors explicitly at boundaries (I/O, network, user input).
 - Leave no `TODO`s, commented-out code, or debug logging unless asked.
 
@@ -93,7 +93,7 @@ Load another skill only when its row applies, one per need, never speculatively;
 | Independent review of a large or risky diff before hand-off | `superpowers:requesting-code-review` (fresh-context reviewer); confirm its findings in the `review.md` format |
 | Designing or reshaping a module's interface | `mattpocock-skills:codebase-design` |
 | Domain terms, `GLOSSARY.md`, or recording an ADR | `mattpocock-skills:domain-modeling` |
-| New web page, screen, or component | `hallmark:hallmark` (routing in `frontend.md` "Visual design") |
+| New web page or screen (not small presentational components, not native mobile screens) | `hallmark:hallmark`, else `frontend-design:frontend-design` (routing in `frontend.md` "Visual design") |
 | Expo project task | the matching `expo:*` skill (table in `mobile.md`) |
 
 ## Communication and token use

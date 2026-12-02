@@ -10,7 +10,7 @@ The rules are grouped by the [OWASP Top 10:2025](https://owasp.org/Top10/2025/).
 - Keep `.env`, credential files, private keys, and local settings files out of git: check `.gitignore` covers them and provide a `.env.example` with placeholder values.
 - Keep secrets out of logs, error messages, and terminal output. If you see a secret in a file, tell the user it is there without repeating it.
 - Learn which variables exist from `.env.example` or the config schema; leave real `.env` files unread.
-- Before hand-off, check the diff for committed secrets: key and token patterns (`git grep -nE "(api[_-]?key|secret|token|password)\s*[:=]"`), private key headers, and `.env` files staged by accident.
+- Before hand-off, check the diff for committed secrets: key and token patterns (`git diff --cached -U0 | grep -nE "(api[_-]?key|secret|token|password)\s*[:=]"`), private key headers, and `.env` files staged by accident.
 - Client-side code (browser, mobile bundle) is public. Anything shipped there is not secret, whatever the variable is called.
 
 ## OWASP Top 10:2025
@@ -40,7 +40,7 @@ The rules are grouped by the [OWASP Top 10:2025](https://owasp.org/Top10/2025/).
 - Before adding a package, confirm the exact name exists in the official registry. AI-suggested names can be hallucinated or typosquatted, and attackers register them ("slopsquatting").
 - Choose packages that are actively maintained, widely used, and licence-compatible with the project.
 - Use the project's package manager; keep the lockfile committed and in sync, and install from it in CI (`npm ci`, `pip install --require-hashes`, `--frozen-lockfile`).
-- Pin CI actions and container base images to a version or digest, not a moving tag like `latest` or `main`.
+- Pin CI actions to a full commit SHA and container base images to a digest or exact version, never a moving tag like `latest`, `main`, or `v4` (see `devops.md`).
 - Run the ecosystem's audit when dependencies change and the tool is available (`npm audit` / `pnpm audit`, `pip-audit`, `composer audit`, `govulncheck`, `cargo audit`, `bundle audit`, `osv-scanner`), and mention findings on packages you touched. If no tool is installed, say so rather than installing one unasked.
 
 ### A04 Cryptographic Failures
@@ -84,7 +84,7 @@ The rule behind every injection: input stays data and never becomes code, query 
 **NoSQL injection**
 
 - Reject operator objects where a scalar is expected: a login body `{"password": {"$ne": null}}` must fail validation. Parse with a schema that demands strings.
-- Never pass input to `$where`, `$function`, `$expr` with JS, or `mapReduce`.
+- Never pass input to `$where`, `$function`, `$accumulator`, or `mapReduce`.
 - Redis: no user input in `EVAL` scripts or key patterns for `KEYS`/`SCAN` without escaping.
 
 **Other injection classes**
@@ -165,10 +165,10 @@ Check the matching list when the change falls in its area:
 
 ## Code smells static analysers flag
 
-Avoid introducing these; fix them in code you are already changing:
+Avoid introducing these, and fix them in the lines you change; note others rather than fixing them unasked. Thresholds for splitting and extracting follow `code-standards.md` (split by reason to change, extract on the third copy):
 
-- High cognitive complexity: long functions with deep nesting and many branches. Split and use early returns.
-- Duplicated blocks of logic. Extract a shared function.
+- High cognitive complexity: deep nesting and many branches. Use early returns, and split by responsibility.
+- Duplicated logic beyond the rule of three.
 - Unused variables, imports, parameters, and dead code.
 - Empty `catch` blocks or ignored promise rejections (floating promises).
 - `==` instead of `===` in JS/TS; implicit type coercion.
@@ -188,5 +188,5 @@ For any non-trivial change, run through quickly:
 4. Errors fail closed and return nothing internal.
 5. New dependencies verified to exist and audited.
 6. Lint and type check clean on changed files.
-7. No new duplication or deeply nested logic.
+7. No new duplication beyond the rule of three, and no deeply nested logic.
 8. Tests cover the change, including the denied/invalid path, or you have said why not.

@@ -10,9 +10,9 @@ Every new screen, page, or restyle must look designed for this product, not gene
 
   | Task | What to do |
   | --- | --- |
-  | New page, screen, app screen, or component | Run `hallmark`: its full flow, then the `sloplint --render` sweep (in a framework project, `--url http://localhost:<port>/<route>` with the dev server running). Fix every FAIL; fix or waive every REFLEX. |
+  | New web page or screen, or a new component with real visual design (not a small presentational piece) | Run `hallmark`: its full flow, then the `sloplint --render` sweep (in a framework project, `--url http://localhost:<port>/<route>` with the dev server running). Fix every FAIL; fix or waive every REFLEX. |
   | Change to an existing UI | Not a Hallmark run: work in the project's own system, as asked. Keep hallmark's Floor in the code you touch, and run `sloplint` on the changed files as a check, fixing Floor failures you introduced without restyling the rest. |
-  | Redesign or audit of an existing UI | Only when the user asks: `/hallmark redesign <path>` or `/hallmark audit <path>`. |
+  | Redesign or audit of an existing UI | Only when the user asks: invoke `hallmark` with the arguments `redesign <path>` or `audit <path>`. |
   | `hallmark` not installed | Use `frontend-design:frontend-design` and the floor below, and say in the hand-off that hallmark was not available. |
 
   Report the sweep or sloplint result (FAIL / REFLEX counts, waivers) in the hand-off.
@@ -83,7 +83,7 @@ Navigation while loading, a stale view after an error, and a late response overw
 - Every input has a visible `<label>` (placeholder text is not a label), the right `type`, `inputmode`, and `autocomplete` attributes.
 - Validate on the client for fast feedback with the same schema the server uses when the stack allows (e.g. Zod, Valibot); the server's validation stays authoritative.
 - Show field errors next to the field, linked with `aria-describedby`, and move focus to the first invalid field on submit. Map server-side field errors onto the same fields.
-- Disable the submit button while pending and keep user input on failure.
+- Keep user input on failure (submit stays disabled while pending, as in UI states).
 - Validate on blur or submit, not on every keystroke before the user has finished typing.
 
 ## Accessibility (WCAG 2.2 AA)

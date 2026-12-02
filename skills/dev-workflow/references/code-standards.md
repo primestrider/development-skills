@@ -90,6 +90,7 @@ A module is anything with an interface: a function, class, file, or package.
 
 - Code shows *what*; comments explain *why*: intent, trade-offs, non-obvious constraints, links to issues.
 - Keep existing comments you were not asked to change.
+- Update the README and docs when behaviour, setup steps, or public APIs change. Record hard-to-reverse decisions as ADRs when the project keeps them.
 
 ### Doc comments
 
@@ -130,7 +131,6 @@ Example (TypeScript):
  */
 export async function suspendUser(userId: UserId, reason: string): Promise<User> {
 ```
-- Update the README and docs when behaviour, setup steps, or public APIs change. Record hard-to-reverse decisions as ADRs when the project keeps them.
 
 ## Tests
 

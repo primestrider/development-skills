@@ -95,7 +95,7 @@ Defaults for server-side code: APIs, databases, jobs, caching, and runtime. Lang
   - backfill in batches with a pause between them;
   - add constraints without a full-table lock. In PostgreSQL: `ADD CONSTRAINT ... CHECK (col IS NOT NULL) NOT VALID`, then `VALIDATE CONSTRAINT`, then `SET NOT NULL`; foreign keys likewise with `NOT VALID` then `VALIDATE`;
   - set `lock_timeout` in migrations so a blocked DDL fails fast instead of queueing every query behind it.
-- Create migration files; run them only against a local or disposable test database. Running them against a shared, staging, or production database needs the user's go-ahead (see "Stop and ask before" in `SKILL.md`), with a rollback plan.
+- Create migration files; run them only against a local or disposable test database. Running them against a shared, staging, or production database needs the user's go-ahead (see "Stop and ask before" in `SKILL.md`). The rollback plan is redeploying the previous app version, which expand/contract keeps compatible; schema changes themselves are fixed forward, not reversed.
 - State in the hand-off when a change includes a migration and whether it needs a specific deploy order.
 
 ### Schema and queries

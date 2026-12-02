@@ -6,7 +6,7 @@ Defaults for containers, CI pipelines, environments, infrastructure, and operati
 
 - Multi-stage builds: build in one stage, copy only the runtime artifacts into a minimal final image (slim, distroless, or alpine where compatible), with the base image pinned to a version or digest.
 - Run as a non-root `USER`; make the filesystem read-only where the app allows.
-- Order layers for caching: copy the lockfile and install dependencies before copying the source. Install from the lockfile (`npm ci`, `pip install --require-hashes`, `--frozen-lockfile`).
+- Order layers for caching: copy the lockfile and install dependencies before copying the source. Install from the lockfile (see A03 in `security-quality.md`).
 - `.dockerignore` excludes `.git`, `node_modules`, build output, `.env*`, and local caches.
 - No secrets in the image, `ENV`, or build `ARG`s; use build secrets (`RUN --mount=type=secret`) and inject runtime secrets from the environment.
 - Use the exec form for `CMD`/`ENTRYPOINT` (`["node", "server.js"]`) so the process receives `SIGTERM` directly; one main process per container.
@@ -24,7 +24,7 @@ Defaults for containers, CI pipelines, environments, infrastructure, and operati
 - Order, failing fast: install (frozen lockfile, cached by lockfile hash) → format and lint → typecheck → unit tests → build → integration/e2e tests → security checks (dependency audit, secret scan, SAST, image scan) → publish the artifact tagged with the commit SHA.
 - Run independent jobs in parallel; give every job a timeout.
 - CI calls the same scripts developers run locally (`package.json` scripts, `Makefile` targets), so the logic lives in one place.
-- Run on every pull request; required checks are enforced by branch protection.
+- Run on every pull request, and recommend making the checks required through branch protection (a repository setting the user controls).
 - Quarantine and fix flaky tests; never hide them behind automatic retries.
 - Check that migrations apply cleanly from an empty database (see Testing in `backend.md`).
 

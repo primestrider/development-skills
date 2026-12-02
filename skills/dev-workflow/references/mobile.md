@@ -2,6 +2,10 @@
 
 Defaults for mobile app code. Written for React Native/Expo first; the principles hold for Flutter and native apps (a short Flutter section is at the end). The project's conventions override these. React rules from `frontend-react.md` also apply to React Native; security rules are in `security-quality.md` (OWASP Mobile Top 10); versions and build numbers in `versioning.md`; staged rollouts and OTA in `deployment.md`.
 
+## Design
+
+Hallmark and its `sloplint` render web pages only; for native screens, follow the project's design system and the platform conventions below, and keep the visual floor from `frontend.md` (tokens, no generic AI tells).
+
 ## Expo skills
 
 For Expo projects, load only the `expo:*` skill that matches the task, when it is installed:
@@ -45,8 +49,7 @@ For Expo projects, load only the `expo:*` skill that matches the task, when it i
 ## Storage and security
 
 - Tokens and secrets go in the platform secure store (`expo-secure-store`, Keychain, Android Keystore), never `AsyncStorage` or plain preferences.
-- Everything in the bundle is public, including `EXPO_PUBLIC_*` variables; API secrets stay on the server.
-- HTTPS only; certificate pinning for high-risk apps (banking, health).
+- Everything in the bundle is public, including `EXPO_PUBLIC_*` variables (see `security-quality.md` for the full mobile list).
 - Release builds log no personal data or tokens.
 - Hide sensitive screens from the app switcher and screenshots where the product requires it (`FLAG_SECURE`, a privacy overlay on iOS).
 
